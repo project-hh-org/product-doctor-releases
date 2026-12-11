@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>프닥터 Product Doctor · 추측 말고 증명하는 AI QA</title>
   <meta name="description" content="AI 테스터가 실제 사용자처럼 앱을 조작하며 버그를 찾고, 기계가 화면 좌표·크래시 로그·접근성 규칙으로 다시 확인해 확정된 버그와 AI 의심을 나눠 보여주는 macOS 앱이에요." />
-  <link rel="canonical" href="https://project-hh-org.github.io/product-doctor-releases/" />
+  <link rel="canonical" href="https://product-doctor.project-hh.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="프닥터 Product Doctor" />
-  <meta property="og:url" content="https://project-hh-org.github.io/product-doctor-releases/" />
+  <meta property="og:url" content="https://product-doctor.project-hh.com/" />
   <meta property="og:title" content="프닥터 · 다른 AI 테스터는 버그를 추측해요. 프닥터는 증명해요." />
   <meta property="og:description" content="AI가 사용자처럼 앱을 눌러 보고, 기계가 다시 확인해 확정된 버그만 확정으로 올려요. macOS용 앱으로 받아 보세요." />
-  <meta property="og:image" content="https://project-hh-org.github.io/product-doctor-releases/assets/og.png" />
+  <meta property="og:image" content="https://product-doctor.project-hh.com/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="프닥터 로고, “다른 AI 테스터는 버그를 추측해요. 프닥터는 진단하고, 증명해요.” 문구와 테스트 실행 화면" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="프닥터 · 다른 AI 테스터는 버그를 추측해요. 프닥터는 증명해요." />
   <meta name="twitter:description" content="AI가 사용자처럼 앱을 눌러 보고, 기계가 다시 확인해 확정된 버그만 확정으로 올려요. macOS용 앱으로 받아 보세요." />
-  <meta name="twitter:image" content="https://project-hh-org.github.io/product-doctor-releases/assets/og.png" />
-  <meta name="theme-color" content="#0E8A7A" />
+  <meta name="twitter:image" content="https://product-doctor.project-hh.com/assets/og.png" />
+  <meta name="theme-color" content="#0B7A6C" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script type="module" src="download.js"></script>
   <script type="module" src="faq.js"></script>
+  <script type="module" src="mail.js"></script>
   <script type="module" src="analytics.js"></script>
   <script type="application/ld+json">
 {
@@ -39,10 +40,10 @@
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS 13.5 이상 (Apple Silicon)",
   "description": "AI 테스터가 실제 사용자처럼 앱을 조작하며 버그를 찾고, 기계가 화면 좌표·크래시 로그·접근성 규칙으로 다시 확인해 확정된 버그와 AI 의심을 나눠 보여주는 macOS 앱이에요.",
-  "url": "https://project-hh-org.github.io/product-doctor-releases/",
+  "url": "https://product-doctor.project-hh.com/",
   "downloadUrl": "https://github.com/project-hh-org/product-doctor-releases/releases/latest",
-  "image": "https://project-hh-org.github.io/product-doctor-releases/assets/og.png",
-  "screenshot": "https://project-hh-org.github.io/product-doctor-releases/assets/4-run.png",
+  "image": "https://product-doctor.project-hh.com/assets/og.png",
+  "screenshot": "https://product-doctor.project-hh.com/assets/4-run.png",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -68,7 +69,7 @@
       "name": "비용은 얼마나 드나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "모델 사용료는 내 Anthropic 계정으로 바로 청구돼요. 테스터마다 단계 수와 토큰 상한이 있어서 그 이상 쓰지 않아요. 환경 점검과 기기 자가 진단, 기계 자동 검사에는 토큰이 들지 않아요."
+        "text": "앱은 무료예요. 모델 사용료만 내 Anthropic 계정으로 바로 청구돼요. 테스터마다 단계 수와 토큰 상한이 있어서 그 이상 쓰지 않아요. 환경 점검과 기기 자가 진단, 기계 자동 검사에는 토큰이 들지 않아요."
       }
     },
     {
@@ -97,7 +98,7 @@
     },
     {
       "@type": "Question",
-      "name": "Android Studio가 꼭 있어야 하나요?",
+      "name": "Android Studio가 꼭 필요해요?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. 무엇이 빠졌는지는 환경 점검 화면이 알려주고, 해결 명령도 복사할 수 있게 보여줘요."
@@ -108,7 +109,15 @@
       "name": "업데이트는 어떻게 받나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "앱을 켜면 새 버전을 확인하고, 있으면 위쪽에 알려줘요. “지금 업데이트”를 누를 때만 받고 설치하며, 테스트가 돌고 있을 때는 설치하지 않아요. 업데이트 파일은 서명으로 검증해요."
+        "text": "앱을 켜면 새 버전을 확인하고, 있으면 상단에 알려줘요. “지금 업데이트”를 누를 때만 받고 설치하며, 테스트가 돌고 있을 때는 설치하지 않아요. 업데이트 파일은 서명으로 검증해요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "설치할 때 경고가 뜨면요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Apple 공증을 받은 앱이라 보통은 바로 열려요. 처음 열 때 “인터넷에서 다운로드한 앱” 확인 창이 뜨면 “열기”를 누르면 돼요."
       }
     },
     {
@@ -116,7 +125,7 @@
       "name": "문제가 생기면 어떻게 하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "설정 → “로그 폴더 열기”에서 로그 파일을 보내 주세요. 로그에는 API 키가 가려진 채로 남아요."
+        "text": "dahee@project-hh.com으로 메일을 보내 주세요. 설정 → “로그 폴더 열기”에서 로그 파일을 함께 첨부하면 더 빨리 확인할 수 있어요. 로그에는 API 키가 가려진 채로 남아요."
       }
     }
   ]
@@ -128,7 +137,7 @@
 
   <header class="nav">
     <div class="nav__inner">
-      <a class="brand" href="#top" aria-label="프닥터 처음으로">
+      <a class="brand" href="#top" aria-label="프닥터 Product Doctor, 처음으로">
         <span class="logo" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-shield" /></svg>
         </span>
@@ -141,7 +150,7 @@
         <a href="#how-to">사용 방법</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn--primary btn--sm" data-download data-goatcounter-click="download-nav" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
+      <a class="btn btn--primary" data-download data-soon-label="곧 출시" data-goatcounter-click="download-nav" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
         <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" /></svg>다운로드
       </a>
     </div>
@@ -153,19 +162,18 @@
         <p class="pill">macOS용 AI QA 도구 · Android 앱 테스트</p>
         <h1 class="hero__title">
           <span class="hero__muted">다른 AI 테스터는 버그를 추측해요.</span>
-          <span>프닥터는 진단하고, <em>증명해</em>요.</span>
+          <span>프닥터는 <br class="m-only" /><em>진단</em>하고, <em>증명</em>해요.</span>
         </h1>
-        <p class="hero__sub">
-          AI 테스터가 실제 사용자처럼 앱을 눌러 보며 버그를 찾고, 기계가 화면 좌표·크래시 로그·접근성 규칙으로
-          다시 확인해요. 그래서 결과가 “확정된 버그”와 “AI 의심”으로 나뉘어 나와요.
-        </p>
-        <div class="ctas">
-          <a class="btn btn--primary" data-download data-goatcounter-click="download-hero" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
-            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" /></svg>macOS용 다운로드
-          </a>
-          <a class="btn btn--secondary" href="#proof">어떻게 증명하나요?</a>
+        <p class="hero__sub">AI가 사용자처럼 앱을 눌러 보며 버그를 찾아요.<br />기계가 좌표·로그·접근성 규칙으로 다시 확인해요.<br />결과는 <span class="nw">“확정된 버그”</span>와 <span class="nw">“AI 의심”</span>으로 나뉘어요.</p>
+        <div class="hero__cta">
+          <div class="ctas">
+            <a class="btn btn--primary" data-download data-goatcounter-click="download-hero" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" /></svg>macOS용 다운로드
+            </a>
+            <a class="btn btn--secondary" href="#proof">어떻게 증명하나요?</a>
+          </div>
+          <p class="caption" data-prerelease-text="첫 버전을 준비하고 있어요. 출시되면 여기서 무료로 받을 수 있어요."><span data-version>최신 버전</span> · 무료 · Apple Silicon (M1 이상) · <span class="nw">macOS 13.5 이상</span> · Developer ID 서명·Apple 공증</p>
         </div>
-        <p class="meta"><span data-version>최신 버전</span> · Apple Silicon (M1 이상) · macOS 13.5 이상 · Developer ID 서명·Apple 공증</p>
         <div class="hero__shot">
           <picture><source srcset="assets/4-run.webp" type="image/webp" /><img src="assets/4-run.png" width="1280" height="800"
                alt="프닥터 테스트 실행 화면. 확정된 버그 3개가 심각도와 확인 방법과 함께 보이고, 오른쪽에 AI 테스터의 실시간 활동이 흘러가요." /></picture>
@@ -177,24 +185,24 @@
       <div class="wrap">
         <header class="head">
           <p class="eyebrow">왜 프닥터인가</p>
-          <h2>AI 테스트의 가장 큰 문제는 “환각 버그”예요</h2>
-          <p class="lead">모델이 “버그 같아요”라고 말하면 그대로 결과가 되는 도구가 많아요. 진짜인지 다시 확인하는 데 사람 시간이 들고, 몇 번 틀리면 결과 전체를 믿을 수 없게 돼요.</p>
+          <h2>AI 테스트의 가장 큰 문제는 <span class="nw">“환각 버그”</span>예요</h2>
+          <p class="lead">모델이 <span class="nw">“버그 같아요”</span>라고 말하면 그대로 결과가 되는 도구가 많아요. <br />진짜인지 다시 확인하는 데 사람 시간이 들고, 몇 번 틀리면 결과 전체를 믿을 수 없게 돼요.</p>
         </header>
         <div class="compare">
           <div class="compare__card">
             <h3>보통의 AI 테스터</h3>
             <ul class="list list--dash">
-              <li>모델이 버그라고 하면 그대로 버그로 보고해요</li>
-              <li>진짜인지 사람이 하나하나 다시 확인해야 해요</li>
-              <li>틀린 보고가 섞이면 전체 결과를 믿기 어려워요</li>
+              <li>모델이 버그라고 하면 그대로 보고해요</li>
+              <li>진짜인지 사람이 다시 확인해야 해요</li>
+              <li>틀린 보고가 섞이면 결과를 믿기 어려워요</li>
             </ul>
           </div>
           <div class="compare__card compare__card--us">
             <h3>프닥터</h3>
             <ul class="list list--check">
-              <li>모델은 “의심”만 만들고, 판정은 기계가 해요</li>
-              <li>기계 규칙을 통과한 버그만 “확정”으로 올려요</li>
-              <li>확인할 수 없는 건 “AI 의심”으로 따로 보여줘요</li>
+              <li>모델은 “의심”만, 판정은 기계가 해요</li>
+              <li>기계 규칙을 통과한 버그만 “확정”이에요</li>
+              <li>확인 못 한 건 <span class="nw">“AI 의심”</span>으로 따로 보여줘요</li>
             </ul>
           </div>
         </div>
@@ -206,13 +214,13 @@
         <header class="head">
           <p class="eyebrow">뉴로심볼릭 검증</p>
           <h2>모델은 의심하고, 기계가 증명해요</h2>
-          <p class="lead">AI(신경망)는 앱을 탐색하며 버그를 의심하고, 결정적인 기계 규칙(심볼릭)이 그 의심을 다시 검사해요.</p>
+          <p class="lead">AI(신경망)는 앱을 탐색하며 버그를 의심하고, 기계 규칙(심볼릭)이 그 의심을 결정적으로 다시 검사해요.</p>
         </header>
         <ol class="steps">
-          <li class="step"><span class="step__num">1</span><h3>AI가 사용자처럼 조작해요</h3><p>화면마다 요소에 번호를 붙여 보여주면, 모델이 번호로 누르고 입력하고 스크롤해요. 좌표를 추측하지 않아요.</p></li>
+          <li class="step"><span class="step__num">1</span><h3>AI가 사용자처럼 조작해요</h3><p>화면마다 요소에 번호를 붙여 주면 모델이 그 번호로 누르고, 입력하고, 스크롤해요. 좌표를 추측하지 않아요.</p></li>
           <li class="step"><span class="step__num">2</span><h3>이상한 점을 “의심”해요</h3><p>모델이 버그 같은 화면을 보면 어떤 요소인지 짚어서 보고해요. 아직은 의심일 뿐이에요.</p></li>
-          <li class="step"><span class="step__num">3</span><h3>기계가 다시 검사해요</h3><p>짚은 요소의 좌표 기하, 크래시 로그, 접근성·번역 규칙으로 결정적으로 확인해요.</p></li>
-          <li class="step"><span class="step__num">4</span><h3>확정과 의심을 나눠요</h3><p>통과하면 “확정된 버그”, 확인할 수 없으면 “AI 의심”. 신뢰할 결과가 섞이지 않아요.</p></li>
+          <li class="step"><span class="step__num">3</span><h3>기계가 다시 검사해요</h3><p>짚은 요소를 아래 표의 기계 규칙으로 다시 확인해요.</p></li>
+          <li class="step"><span class="step__num">4</span><h3>확정과 의심을 나눠요</h3><p>통과하면 <span class="nw">“확정된 버그”</span>, 확인할 수 없으면 <span class="nw">“AI 의심”</span>. 신뢰할 결과가 섞이지 않아요.</p></li>
         </ol>
         <div class="table" role="table" aria-label="기계가 확인하는 버그 유형">
           <div class="table__row table__row--head" role="row">
@@ -224,7 +232,7 @@
           <div class="table__row" role="row"><span role="cell" class="t-type">접근성</span><span role="cell">탭 영역 크기, 라벨 누락, 글자 대비(WCAG)</span><span role="cell" class="t-state">매 단계 자동 검사</span></div>
           <div class="table__row" role="row"><span role="cell" class="t-type">번역 누락</span><span role="cell">비라틴 언어 화면에 남은 라틴 문자열</span><span role="cell" class="t-state">매 단계 자동 검사</span></div>
         </div>
-        <p class="note">기계가 확인할 수 없는 유형(예: 흐름 오류)은 확정으로 올리지 않고 “AI 의심”으로 남겨요. 모델이 놓친 접근성·번역·화면 밖 문제도 기계가 매 단계 토큰 없이 찾아요.</p>
+        <p class="caption section__caption">기계가 확인할 수 없는 유형(예: 흐름 오류)은 확정으로 올리지 않고 <span class="nw">“AI 의심”</span>으로 남겨요.</p>
       </div>
     </section>
 
@@ -233,14 +241,14 @@
         <header class="head">
           <p class="eyebrow">강점과 차별점</p>
           <h2>믿을 수 있는 결과를, 내 Mac에서</h2>
-          <p class="lead">버그를 많이 찾는 것보다 “진짜 버그”를 찾는 데 집중했어요.</p>
+          <p class="lead">많이 찾기보다 <span class="nw">“진짜 버그”</span>를 찾는 데 집중했어요.</p>
         </header>
         <div class="cards">
-          <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield" /></svg></span><h3>증명된 버그만 “확정”</h3><p>기계 규칙을 통과한 버그만 확정으로 올려요. 확정은 바로 고쳐도 되고, 의심은 사람이 한 번 보면 돼요.</p></article>
+          <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield" /></svg></span><h3>증명된 버그만 “확정”</h3><p>확정된 버그는 바로 고쳐도 되고, 의심만 사람이 한 번 보면 돼요.</p></article>
           <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-zap" /></svg></span><h3>모델이 놓친 버그도 자동으로</h3><p>접근성·번역 누락·화면 밖 잘림은 모델 보고와 상관없이 기계가 매 단계 검사해요. 이 검사에는 토큰이 들지 않아요.</p></article>
           <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe" /></svg></span><h3>실제 환경 그대로 테스트</h3><p>언어(아랍어 같은 RTL 포함), 글자 크기, 네트워크, 메모리 조건을 프롬프트가 아니라 기기에 실제로 적용한 뒤 실행해요.</p></article>
-          <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder" /></svg></span><h3>앱 소스에서 바로 시작</h3><p>프로젝트 폴더만 고르면 React Native · Expo · Flutter · 네이티브 Android를 자동으로 알아보고 빌드까지 해요.</p></article>
-          <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key" /></svg></span><h3>내 Mac, 내 API 키</h3><p>빌드와 실행은 내 Mac에서 하고, 모델은 내 Anthropic API 키로 불러요. 키는 macOS 키체인에 저장돼요. 가입이나 별도 서버가 없어요.</p></article>
+          <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder" /></svg></span><h3>앱 소스에서 바로 시작</h3><p>APK를 따로 만들 필요 없이 프로젝트 폴더에서 바로 빌드하고 테스트해요.</p></article>
+          <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key" /></svg></span><h3>내 Mac, 내 API 키</h3><p>빌드와 실행은 내 Mac에서, 모델 호출은 내 Anthropic API 키로 해요. 가입이 필요 없어요.</p></article>
           <article class="card"><span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-braces" /></svg></span><h3>사람도, AI도 읽는 결과</h3><p>사람은 대시보드와 버그 리포트를, AI·CI는 run.json과 종료 코드를 봐요. 확정된 심각한 버그가 있으면 실패 코드로 끝나요.</p></article>
         </div>
       </div>
@@ -255,7 +263,7 @@
         </header>
         <div class="features">
           <div class="feature">
-            <div class="feature__text"><p class="feature__eyebrow">1 · 환경 점검</p><h3>테스트 전에 필요한 도구를 먼저 진단해요</h3><p>Android SDK, JDK, 에뮬레이터, 실행 중인 기기를 확인하고, 빠진 항목은 터미널에 붙여 넣을 해결 명령을 복사 버튼과 함께 알려줘요. 기기 자가 진단은 API 키 없이 무료로 돌아가요.</p></div>
+            <div class="feature__text"><p class="feature__eyebrow">1 · 환경 점검</p><h3>테스트 전에 필요한 도구를 먼저 진단해요</h3><p>Android SDK, JDK, 에뮬레이터, 실행 중인 기기를 확인하고, 빠진 항목은 터미널에 붙여 넣을 해결 명령을 복사 버튼과 함께 알려줘요. 자가 진단은 API 키 없이 무료예요.</p></div>
             <div class="shot"><picture><source srcset="assets/1-doctor.webp" type="image/webp" /><img src="assets/1-doctor.png" width="1280" height="800" loading="lazy" alt="환경 점검 화면. 준비된 항목과 해결이 필요한 항목, 복사할 수 있는 해결 명령이 보여요." /></picture></div>
           </div>
           <div class="feature feature--flip">
@@ -267,7 +275,7 @@
             <div class="shot"><picture><source srcset="assets/4-run.webp" type="image/webp" /><img src="assets/4-run.png" width="1280" height="800" loading="lazy" alt="테스트 실행 화면. 진행한 단계, 사용한 토큰, 실시간 활동 피드가 보여요." /></picture></div>
           </div>
           <div class="feature feature--flip">
-            <div class="feature__text"><p class="feature__eyebrow">4 · 결과 확인</p><h3>확정과 의심이 탭으로 나뉘어요</h3><p>발견한 버그는 심각도, 유형, “무엇으로 확인했는지”와 함께 보여요. 기본 탭은 “확정”이라 믿을 수 있는 버그부터 볼 수 있어요.</p></div>
+            <div class="feature__text"><p class="feature__eyebrow">4 · 결과 확인</p><h3>확정과 의심이 탭으로 나뉘어요</h3><p>발견한 버그는 심각도, 유형, <span class="nw">“무엇으로 확인했는지”</span>와 함께 보여요. 기본 탭이 “확정”이라 믿을 수 있는 버그부터 봐요.</p></div>
             <div class="shot shot--zoom"><picture><source srcset="assets/4-run.webp" type="image/webp" /><img src="assets/4-run.png" width="1280" height="800" loading="lazy" alt="발견한 버그 목록. 확정 탭에 크래시, 레이아웃, 번역 버그가 확인 방법과 함께 있어요." /></picture></div>
           </div>
         </div>
@@ -281,18 +289,18 @@
           <h2>받아서 첫 테스트까지, 이렇게 하면 돼요</h2>
         </header>
         <ol class="steps">
-          <li class="step"><span class="step__num">1</span><h3>다운로드하고 설치</h3><p>dmg를 열고 Product Doctor를 응용 프로그램 폴더로 끌어다 놓아요. Apple 공증을 받은 앱이라 바로 열려요.</p></li>
-          <li class="step"><span class="step__num">2</span><h3>환경 점검</h3><p>첫 화면에서 빠진 도구를 확인하고, 안내된 명령을 터미널에 붙여 넣은 뒤 “다시 확인”을 눌러요.</p></li>
-          <li class="step"><span class="step__num">3</span><h3>API 키 넣기</h3><p>설정에서 Anthropic API 키를 한 번 넣으면 키체인에 저장돼요. 다음부터는 다시 묻지 않아요.</p></li>
-          <li class="step"><span class="step__num">4</span><h3>폴더 연결 → 빌드 → 실행</h3><p>앱 소스 폴더를 연결하고 빌드한 뒤 “테스트 시작”을 누르면 확정·의심 버그가 쌓여요.</p></li>
+          <li class="step"><span class="step__num">1</span><h3>다운로드하고 설치</h3><p>dmg를 열고 Product Doctor를 응용 프로그램 폴더로 끌어다 놓아요. Apple 공증을 받아서 바로 열려요.</p></li>
+          <li class="step"><span class="step__num">2</span><h3>환경 점검</h3><p>첫 화면에서 빠진 도구를 확인해요. 안내된 명령을 터미널에 붙여 넣은 뒤 <span class="nw">“다시 확인”</span>을 눌러 주세요.</p></li>
+          <li class="step"><span class="step__num">3</span><h3>API 키 넣기</h3><p>설정에서 Anthropic API 키를 한 번 넣으면 키체인에 저장돼요. 다음부터는 묻지 않아요.</p></li>
+          <li class="step"><span class="step__num">4</span><h3>폴더 연결 → 빌드 → 실행</h3><p>앱 소스 폴더를 연결하고 빌드한 다음 <span class="nw">“테스트 시작”</span>을 누르면 확정·의심 버그가 하나씩 쌓여요.</p></li>
         </ol>
         <div class="req">
           <div class="box">
             <h3>필요한 것</h3>
             <dl>
               <div><dt>Mac</dt><dd>Apple Silicon(M1 이상), macOS 13.5 이상</dd></div>
-              <div><dt>Android 도구</dt><dd>Android SDK와 에뮬레이터 (Android Studio로 설치)</dd></div>
-              <div><dt>API 키</dt><dd>Anthropic API 키 (모델 사용료는 내 계정으로 청구)</dd></div>
+              <div><dt>Android 도구</dt><dd>Android SDK와 에뮬레이터 <span class="nw">(Android Studio로 설치)</span></dd></div>
+              <div><dt>API 키</dt><dd>Anthropic API 키 <span class="nw">(모델 사용료는 내 계정으로 청구)</span></dd></div>
               <div><dt>인터넷</dt><dd>모델 호출과 업데이트 확인에 필요</dd></div>
             </dl>
           </div>
@@ -315,14 +323,15 @@
           <h2>자주 묻는 질문</h2>
         </header>
         <div class="faq">
-          <details open><summary>“확정된 버그”와 “AI 의심”은 뭐가 다른가요?</summary><p>확정은 기계 규칙(좌표 기하, 크래시 로그, 접근성·번역 규칙)이 다시 확인해서 통과한 버그예요. 바로 고쳐도 돼요. AI 의심은 모델이 보고했지만 기계가 판정할 수 없는 유형이거나 확인에 실패한 것이라, 사람이 한 번 봐 주면 돼요.</p></details>
-          <details><summary>비용은 얼마나 드나요?</summary><p>모델 사용료는 내 Anthropic 계정으로 바로 청구돼요. 테스터마다 단계 수와 토큰 상한이 있어서 그 이상 쓰지 않아요. 환경 점검과 기기 자가 진단, 기계 자동 검사에는 토큰이 들지 않아요.</p></details>
-          <details><summary>내 코드가 외부로 나가나요?</summary><p>빌드와 실행은 모두 내 Mac에서 해요. 모델에는 테스트 중인 앱 화면의 스크린샷과 화면 요소 정보가 내 API 키로 전송돼요. 프닥터가 따로 운영하는 서버는 없어요.</p></details>
-          <details><summary>어떤 앱을 테스트할 수 있나요?</summary><p>데스크톱 앱에서는 React Native, Expo, Flutter, 네이티브 Android 앱을 소스 폴더에서 바로 빌드해 테스트해요. 웹(Chromium)과 iOS(시뮬레이터)는 엔진에 구현돼 있고, 데스크톱 앱 지원은 준비 중이에요.</p></details>
-          <details><summary>Intel Mac에서도 되나요?</summary><p>아니요. 지금은 Apple Silicon(M1 이상) Mac과 macOS 13.5 이상만 지원해요.</p></details>
-          <details><summary>Android Studio가 꼭 있어야 하나요?</summary><p>Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. 무엇이 빠졌는지는 환경 점검 화면이 알려주고, 해결 명령도 복사할 수 있게 보여줘요.</p></details>
-          <details><summary>업데이트는 어떻게 받나요?</summary><p>앱을 켜면 새 버전을 확인하고, 있으면 위쪽에 알려줘요. “지금 업데이트”를 누를 때만 받고 설치하며, 테스트가 돌고 있을 때는 설치하지 않아요. 업데이트 파일은 서명으로 검증해요.</p></details>
-          <details><summary>문제가 생기면 어떻게 하나요?</summary><p>설정 → “로그 폴더 열기”에서 로그 파일을 보내 주세요. 로그에는 API 키가 가려진 채로 남아요.</p></details>
+          <details open><summary><span><span class="nw">“확정된 버그”</span>와 <span class="nw">“AI 의심”</span>은 뭐가 다른가요?</span></summary><p>확정은 기계 규칙(좌표 기하, 크래시 로그, 접근성·번역 규칙)이 다시 확인해서 통과한 버그예요. 바로 고쳐도 돼요. <br />AI 의심은 모델이 보고했지만 기계가 판정할 수 없는 유형이거나 확인에 실패한 것이라, 사람이 한 번 봐 주면 돼요.</p></details>
+          <details><summary><span>비용은 얼마나 드나요?</span></summary><p>앱은 무료예요. 모델 사용료만 내 Anthropic 계정으로 바로 청구돼요. 테스터마다 단계 수와 토큰 상한이 있어서 그 이상 쓰지 않아요. <br />환경 점검과 기기 자가 진단, 기계 자동 검사에는 토큰이 들지 않아요.</p></details>
+          <details><summary><span>내 코드가 외부로 나가나요?</span></summary><p>빌드와 실행은 모두 내 Mac에서 해요. 모델에는 테스트 중인 앱 화면의 스크린샷과 화면 요소 정보가 내 API 키로 전송돼요. <br />프닥터가 따로 운영하는 서버는 없어요.</p></details>
+          <details><summary><span>어떤 앱을 테스트할 수 있나요?</span></summary><p>데스크톱 앱에서는 React Native, Expo, Flutter, 네이티브 Android 앱을 소스 폴더에서 바로 빌드해 테스트해요. <br />웹(Chromium)과 iOS(시뮬레이터)는 엔진에 구현돼 있고, 데스크톱 앱 지원은 준비 중이에요.</p></details>
+          <details><summary><span>Intel Mac에서도 되나요?</span></summary><p>아니요. 지금은 Apple Silicon(M1 이상) Mac과 macOS 13.5 이상만 지원해요.</p></details>
+          <details><summary><span>Android Studio가 꼭 필요해요?</span></summary><p>Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. <br />무엇이 빠졌는지는 환경 점검 화면이 알려주고, 해결 명령도 복사할 수 있게 보여줘요.</p></details>
+          <details><summary><span>업데이트는 어떻게 받나요?</span></summary><p>앱을 켜면 새 버전을 확인하고, 있으면 상단에 알려줘요. <br /><span class="nw">“지금 업데이트”</span>를 누를 때만 받고 설치하며, 테스트가 돌고 있을 때는 설치하지 않아요. <br />업데이트 파일은 서명으로 검증해요.</p></details>
+          <details><summary><span>설치할 때 경고가 뜨면요?</span></summary><p>Apple 공증을 받은 앱이라 보통은 바로 열려요. <br />처음 열 때 <span class="nw">“인터넷에서 다운로드한 앱”</span> 확인 창이 뜨면 <span class="nw">“열기”</span>를 누르면 돼요.</p></details>
+          <details><summary><span>문제가 생기면 어떻게 하나요?</span></summary><p><a href="mailto:dahee@project-hh.com">dahee@project-hh.com</a>으로 메일을 보내 주세요. <br />설정 → <span class="nw">“로그 폴더 열기”</span>에서 로그 파일을 함께 첨부하면 더 빨리 확인할 수 있어요. <br />로그에는 API 키가 가려진 채로 남아요.</p></details>
         </div>
       </div>
     </section>
@@ -330,24 +339,33 @@
     <section class="final">
       <div class="wrap">
         <h2>추측 말고, 증명된 버그부터 고치세요.</h2>
-        <p>지금 받아서 내 Android 앱으로 첫 테스트를 돌려 보세요.</p>
+        <p data-prerelease-text="출시되면 바로 내 Android 앱으로 첫 테스트를 돌려 보세요.">지금 받아서 내 Android 앱으로 첫 테스트를 돌려 보세요.</p>
         <a class="btn btn--primary" data-download data-goatcounter-click="download-final" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
           <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" /></svg>macOS용 다운로드
         </a>
-        <p class="final__meta"><span data-version>최신 버전</span> · Apple Silicon · macOS 13.5 이상 · 모든 버전은 GitHub 릴리스에서</p>
+        <p class="caption final__caption" data-prerelease-text="첫 버전을 준비하고 있어요."><span data-version>최신 버전</span> · 무료 · Apple Silicon · <span class="nw">macOS 13.5 이상</span> · 모든 버전은 GitHub 릴리스에서</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <span>© 2026 프닥터 · Product Doctor</span>
-      <span class="footer__links">
+      <div class="footer__id">
+        <p class="footer__copy">© 2026 프닥터 · Product Doctor</p>
+        <p class="footer__mail">문의 <a href="mailto:dahee@project-hh.com">dahee@project-hh.com</a></p>
+      </div>
+      <p class="footer__privacy">이 페이지는 쿠키 없이 방문 수만 세요.</p>
+      <p class="footer__links" data-release-only>
         <a href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">릴리스 노트</a>
         <a href="https://github.com/project-hh-org/product-doctor-releases/releases">모든 버전</a>
-      </span>
+      </p>
     </div>
   </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden>
+    <span class="toast__icon" aria-hidden="true">✓</span>
+    <span class="toast__text"><strong data-toast-title>메일 주소를 복사했어요</strong><span data-toast-body>메일 앱이 열리지 않으면 붙여 넣어 보내 주세요.</span></span>
+  </div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
