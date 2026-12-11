@@ -33,6 +33,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
+picture { display: contents; } /* webp wrapper must not change layout */
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; border-radius: 6px; }
@@ -155,16 +156,18 @@ h1, h2, h3, p { margin: 0; }
 
 /* FAQ (Figma "LP FAQ Item") */
 .faq { display: flex; flex-direction: column; gap: 12px; }
-.faq details { border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); transition: border-color 150ms ease; }
+.faq details { border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); transition: border-color 300ms ease-out; }
 .faq details[open] { border-color: var(--color-primary); }
 .faq summary { list-style: none; cursor: pointer; padding: 24px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 18px; font-weight: 700; line-height: 1.5; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
   content: ""; flex: none; width: 20px; height: 20px;
   background: no-repeat center / 20px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314171C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  transition: transform 200ms ease;
+  transition: transform 300ms ease-out; /* Figma: Smart Animate, ease-out 300ms */
 }
 .faq details[open] summary::after { transform: rotate(180deg); }
+.faq details[data-state="closing"] summary::after { transform: rotate(0deg); }
+.faq details[data-state="closing"] { border-color: var(--color-border); }
 .faq details p { padding: 0 28px 24px; margin-top: -12px; font-size: 16px; line-height: 1.7; color: var(--color-text-muted); }
 
 /* Final CTA + footer */
@@ -188,31 +191,56 @@ h1, h2, h3, p { margin: 0; }
   .table__row { grid-template-columns: 220px 1fr 150px; }
 }
 
-/* Phone */
+/* Phone — Figma v3 "Landing · 모바일 390" */
 @media (max-width: 720px) {
+  :root { --pad-x: 20px; }
+  .nav__inner { padding: 14px var(--pad-x); gap: 16px; }
   .nav__links { display: none; }
+  .brand__name { font-size: 17px; }
   .brand__sub { display: none; }
+  .nav .btn--sm { padding: 15px 24px; font-size: 17px; }
+  .nav .btn--sm .btn__icon { width: 20px; height: 20px; }
+
   .hero { padding-top: 56px; }
-  .hero__inner { gap: 24px; }
-  .hero__title { font-size: 32px; }
-  .hero__sub { font-size: 17px; }
+  .hero__inner { gap: 40px; }
+  .hero__title { font-size: 34px; }
+  .hero__sub { font-size: 16px; }
   .hero__sub br { display: none; }
-  .ctas { flex-direction: column; width: 100%; }
+  .ctas { flex-direction: column; align-self: center; }
   .ctas .btn { justify-content: center; }
-  .meta { margin-top: -4px; }
-  .section { padding: 72px 0; }
-  .head { margin-bottom: 36px; }
+  .meta { margin-top: 0; }
+  .hero__shot { margin-top: 24px; }
+  .hero__shot img { border-radius: 5px 5px 0 0; }
+
+  .section { padding: 64px 0; }
+  .head { margin-bottom: 32px; }
+  #features .head { margin-bottom: 56px; }
   .head h2, .final h2 { font-size: 28px; }
   .lead { font-size: 16px; }
+
   .compare, .req, .cards, .steps { grid-template-columns: 1fr; }
-  .compare__card, .card, .box { padding: 24px; }
-  .features { gap: 64px; }
-  .feature__text h3 { font-size: 24px; }
-  .table__row { grid-template-columns: 1fr; gap: 4px; padding: 16px 20px; }
+  .compare__card, .box { padding: 24px; }
+  .compare__card h3 { font-size: 20px; }
+  .steps, #how-to .steps { margin-bottom: 32px; }
+
+  .table__row { grid-template-columns: 1fr; gap: 4px; padding: 15px 20px; }
   .table__row--head { display: none; }
-  .t-state { font-size: 14px; }
-  .box dl div { grid-template-columns: 1fr; gap: 2px; }
-  .faq summary { padding: 20px; font-size: 16px; }
-  .faq details p { padding: 0 20px 20px; font-size: 15px; }
-  .final { padding: 72px 0; }
+  .note { margin-top: 32px; }
+
+  .features { gap: 56px; }
+  .feature, .feature--flip { gap: 24px; }
+  .feature__text h3 { font-size: 22px; }
+  .feature__text p:last-child { font-size: 16px; }
+
+  /* Requirements: bold label above a smaller gray value */
+  .box h3 { font-size: 18px; margin-bottom: 20px; }
+  .box dl { gap: 20px; }
+  .box dl div { grid-template-columns: 1fr; gap: 4px; }
+  .box dt { font-size: 16px; font-weight: 700; }
+  .box dd { font-size: 14px; }
+
+  .final { padding: 64px 0; }
+  .final h2, .final p, .final .final__meta { max-width: 300px; }
+  .final p { font-size: 16px; max-width: 280px; }
+  .footer__inner { flex-direction: column; gap: 4px; }
 }
