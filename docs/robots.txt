@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://project-hh-org.github.io/product-doctor-releases/sitemap.xml
+Sitemap: https://product-doctor.project-hh.com/sitemap.xml

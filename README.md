@@ -4,7 +4,7 @@
 
 AI 테스터가 실제 사용자처럼 앱을 눌러 보며 버그를 찾고, 기계가 화면 좌표·크래시 로그·접근성 규칙으로 다시 확인해요. 그래서 결과가 "확정된 버그"와 "AI 의심"으로 나뉘어 나와요.
 
-[**macOS용 다운로드 (최신 버전)**](https://github.com/project-hh-org/product-doctor-releases/releases/latest) · [소개 페이지](https://project-hh-org.github.io/product-doctor-releases/) · [문제 신고](https://github.com/project-hh-org/product-doctor-releases/issues)
+[**macOS용 다운로드 (최신 버전)**](https://github.com/project-hh-org/product-doctor-releases/releases/latest) · [소개 페이지](https://product-doctor.project-hh.com/) · [문제 신고](https://github.com/project-hh-org/product-doctor-releases/issues)
 
 ![프닥터 테스트 실행 화면. 확정된 버그가 확인 방법과 함께 보이고, 오른쪽에 AI 테스터의 실시간 활동이 보여요.](docs/assets/4-run.png)
 
@@ -73,7 +73,7 @@ AI로 앱을 테스트하면 그럴듯하지만 실제로는 없는 "환각 버�
 ## 자주 묻는 질문
 
 **비용은 얼마나 드나요?**
-모델 사용료는 내 Anthropic 계정으로 바로 청구돼요. 테스터마다 단계 수와 토큰 상한이 있어서 그 이상 쓰지 않아요. 환경 점검과 기계 자동 검사에는 토큰이 들지 않아요.
+앱은 무료예요. 모델 사용료만 내 Anthropic 계정으로 바로 청구돼요. 테스터마다 단계 수와 토큰 상한이 있어서 그 이상 쓰지 않아요. 환경 점검과 기계 자동 검사에는 토큰이 들지 않아요.
 
 **내 코드가 외부로 나가나요?**
 빌드와 실행은 모두 내 Mac에서 해요. 모델에는 테스트 중인 앱 화면의 스크린샷과 화면 요소 정보가 내 API 키로 전송돼요. 프닥터가 따로 운영하는 서버는 없어요.
@@ -81,14 +81,17 @@ AI로 앱을 테스트하면 그럴듯하지만 실제로는 없는 "환각 버�
 **Intel Mac에서도 되나요?**
 아니요. 지금은 Apple Silicon(M1 이상) Mac과 macOS 13.5 이상만 지원해요.
 
+**설치할 때 경고가 뜨면요?**
+Apple 공증을 받은 앱이라 보통은 바로 열려요. 처음 열 때 "인터넷에서 다운로드한 앱" 확인 창이 뜨면 "열기"를 누르면 돼요.
+
 **업데이트는 어떻게 받나요?**
 앱을 켜면 새 버전을 확인하고, 있으면 위쪽에 알려줘요. "지금 업데이트"를 누를 때만 받고 설치하며, 업데이트 파일은 서명으로 검증해요.
 
-더 많은 질문은 [소개 페이지의 FAQ](https://project-hh-org.github.io/product-doctor-releases/#faq)에 있어요.
+더 많은 질문은 [소개 페이지의 FAQ](https://product-doctor.project-hh.com/#faq)에 있어요.
 
 ## 문제 신고와 피드백
 
-[Issues](https://github.com/project-hh-org/product-doctor-releases/issues)에 남겨 주세요. 앱의 설정 → "로그 폴더 열기"에서 로그 파일을 함께 올려 주면 빨리 확인할 수 있어요. 로그에는 API 키가 가려진 채로 남아요.
+[Issues](https://github.com/project-hh-org/product-doctor-releases/issues)에 남기거나 [dahee@project-hh.com](mailto:dahee@project-hh.com)으로 메일을 보내 주세요. 앱의 설정 → "로그 폴더 열기"에서 로그 파일을 함께 올려 주면 빨리 확인할 수 있어요. 로그에는 API 키가 가려진 채로 남아요.
 
 ## 이 레포에 있는 것
 
