@@ -14,6 +14,7 @@
   --color-on-primary: #ffffff;
   --color-console-bg: #0f1216;
   --color-console-text: #c9d1d9;
+  --color-console-text-muted: #9aa4b2;
   --font: "Noto Sans KR", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
   --wrap: 1120px;
   --pad-x: 24px;
@@ -196,7 +197,7 @@ p, li, dd, summary { text-wrap: pretty; }
 .final .final__caption { font-size: 12px; line-height: 1.6; color: var(--color-console-text); }
 
 /* Footer ("LP Footer"): one mail link, no separate "문의" link */
-.footer { background: var(--color-console-bg); border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--color-text-subtle); font-size: 12px; line-height: 1.5; }
+.footer { background: var(--color-console-bg); border-top: 1px solid rgba(255, 255, 255, 0.08); color: var(--color-console-text-muted); font-size: 12px; line-height: 1.5; }
 .footer__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 32px; padding-bottom: 32px; }
 .footer p { margin: 0; }
 .footer__mail a { color: var(--color-primary-soft); }
@@ -204,6 +205,13 @@ p, li, dd, summary { text-wrap: pretty; }
 .footer__links a { color: var(--color-console-text); text-decoration: none; }
 .footer__links a:hover { text-decoration: underline; }
 [data-release="pre"] [data-release-only] { visibility: hidden; } /* keeps the privacy line centered */
+
+/* 404 page (Figma "404"): one screen tall, message centered between nav and footer */
+.page-404 { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-surface); }
+.page-404 main { flex: 1; display: grid; place-items: center; padding: 64px var(--pad-x); }
+.not-found { display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center; }
+.not-found__text { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.not-found h1 { font-size: 40px; line-height: 1.35; letter-spacing: -0.02em; font-weight: 700; }
 
 /* Mail toast ("LP Toast"): fade in + 8px rise 200ms ease-out, fade out 200ms ease-in (mail.js holds it 4s) */
 .toast {
@@ -278,14 +286,18 @@ p, li, dd, summary { text-wrap: pretty; }
   .final p { font-size: 14px; line-height: 1.65; max-width: 260px; }
   .final .final__caption { max-width: 290px; }
 
-  /* Footer: copyright + links, then mail, then privacy */
-  .footer__inner { display: grid; grid-template-areas: "copy" "links" "mail" "privacy"; justify-content: stretch; gap: 0; }
+  /* Footer: copyright, maker + links, then mail, then privacy */
+  .footer__inner { display: grid; grid-template-areas: "copy" "maker" "links" "mail" "privacy"; justify-content: stretch; gap: 0; }
   .footer__id { display: contents; }
   .footer__copy { grid-area: copy; }
+  .footer .footer__maker { grid-area: maker; margin-top: 8px; }
   .footer .footer__links { grid-area: links; margin-top: 8px; }
   [data-release="pre"] .footer .footer__links { display: none; }
   .footer .footer__mail { grid-area: mail; margin-top: 20px; }
   .footer .footer__privacy { grid-area: privacy; margin-top: 20px; }
+
+  .not-found h1 { font-size: 28px; }
+  .not-found .lead { font-size: 14px; line-height: 1.65; }
 
   .toast { bottom: 24px; width: calc(100% - 40px); max-width: 350px; }
 }

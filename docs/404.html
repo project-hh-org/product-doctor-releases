@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>페이지를 찾을 수 없어요 · 프닥터 Product Doctor</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0B7A6C" />
+  <!-- GitHub Pages serves this file at any unknown path, so local URLs start with "/". -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/download.js"></script>
+  <script type="module" src="/mail.js"></script>
+  <script type="module" src="/analytics.js"></script>
+</head>
+<body class="page-404">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="/" aria-label="프닥터 Product Doctor, 처음으로">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><use href="#i-shield" /></svg>
+        </span>
+        <span class="brand__name">프닥터</span>
+        <span class="brand__sub">Product Doctor</span>
+      </a>
+      <nav class="nav__links" aria-label="페이지 안내">
+        <a href="/#why">왜 프닥터인가</a>
+        <a href="/#features">기능</a>
+        <a href="/#how-to">사용 방법</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <a class="btn btn--primary" data-download data-soon-label="곧 출시" data-goatcounter-click="download-nav" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" /></svg>다운로드
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="not-found">
+      <div class="not-found__text">
+        <p class="eyebrow">404</p>
+        <h1>페이지를 찾을 수 없어요</h1>
+        <p class="lead">주소가 바뀌었거나 없는 페이지예요.<br />소개 페이지에서 프닥터를 다시 만나 보세요.</p>
+      </div>
+      <a class="btn btn--primary" href="/">소개 페이지로 가기</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__id">
+        <p class="footer__copy">© 2026 프닥터 · Product Doctor</p>
+        <p class="footer__maker">project-hh 제작 · <time datetime="2026-12-26">2026년 12월 26일</time> 업데이트</p>
+        <p class="footer__mail">문의 <a href="mailto:dahee@project-hh.com">dahee@project-hh.com</a></p>
+      </div>
+      <p class="footer__privacy">이 페이지는 쿠키 없이 방문 수만 세요.</p>
+      <p class="footer__links" data-release-only>
+        <a href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">릴리스 노트</a>
+        <a href="https://github.com/project-hh-org/product-doctor-releases/releases">모든 버전</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" data-toast role="status" aria-live="polite" hidden>
+    <span class="toast__icon" aria-hidden="true">✓</span>
+    <span class="toast__text"><strong data-toast-title>메일 주소를 복사했어요</strong><span data-toast-body>메일 앱이 열리지 않으면 붙여 넣어 보내 주세요.</span></span>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+    </defs>
+  </svg>
+</body>
+</html>
