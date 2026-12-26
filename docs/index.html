@@ -44,6 +44,10 @@
   "downloadUrl": "https://github.com/project-hh-org/product-doctor-releases/releases/latest",
   "image": "https://product-doctor.project-hh.com/assets/og.png",
   "screenshot": "https://product-doctor.project-hh.com/assets/4-run.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "project-hh"
+  },
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -98,10 +102,18 @@
     },
     {
       "@type": "Question",
+      "name": "Windows에서도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "아니요. 프닥터는 지금 macOS 앱만 있어서 Windows에서는 쓸 수 없어요."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Android Studio가 꼭 필요해요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. 무엇이 빠졌는지는 환경 점검 화면이 알려주고, 해결 명령도 복사할 수 있게 보여줘요."
+        "text": "Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. 무엇이 빠졌는지는 환경 점검 화면이 알려주고, 가상 기기는 버튼 하나로 만들고 켤 수 있어요."
       }
     },
     {
@@ -164,7 +176,7 @@
           <span class="hero__muted">다른 AI 테스터는 버그를 추측해요.</span>
           <span>프닥터는 <span class="nw"><em>진단</em>하고, <em>증명</em>해요.</span></span>
         </h1>
-        <p class="hero__sub">AI가 사용자처럼 앱을 눌러 보며 버그를 찾아요.<br />기계가 좌표·로그·접근성 규칙으로 다시 확인해요.<br />결과는 <span class="nw">“확정된 버그”</span>와 <span class="nw">“AI 의심”</span>으로 나뉘어요.</p>
+        <p class="hero__sub">프닥터는 Android 앱 버그를 찾아 증명하는 <br class="m-only" />macOS 앱이에요.<br />AI가 사용자처럼 앱을 눌러 보고, <br class="m-only" />기계가 좌표·로그·접근성 규칙으로 다시 확인해요.<br />결과는 <span class="nw">“확정된 버그”</span>와 <span class="nw">“AI 의심”</span>으로 나뉘어요.</p>
         <div class="hero__cta">
           <div class="ctas">
             <a class="btn btn--primary" data-download data-goatcounter-click="download-hero" data-goatcounter-title="macOS 다운로드 버튼" href="https://github.com/project-hh-org/product-doctor-releases/releases/latest">
@@ -267,8 +279,8 @@
         </header>
         <div class="features">
           <div class="feature">
-            <div class="feature__text"><p class="feature__eyebrow">1 · 환경 점검</p><h3>테스트 전에 필요한 도구를 먼저 진단해요</h3><p>Android SDK, JDK, 에뮬레이터, 실행 중인 기기를 확인하고, 빠진 항목은 터미널에 붙여 넣을 해결 명령을 복사 버튼과 함께 알려줘요. 자가 진단은 API 키 없이 무료예요.</p></div>
-            <div class="shot"><picture><source srcset="assets/1-doctor.webp" type="image/webp" /><img src="assets/1-doctor.png" width="1280" height="800" loading="lazy" alt="환경 점검 화면. 준비된 항목과 해결이 필요한 항목, 복사할 수 있는 해결 명령이 보여요." /></picture></div>
+            <div class="feature__text"><p class="feature__eyebrow">1 · 환경 점검</p><h3>테스트 전에 필요한 도구를 먼저 진단해요</h3><p>Android SDK, JDK, 에뮬레이터, 실행 중인 기기를 확인해요. 가상 기기는 버튼 하나로 만들고 켤 수 있고, 나머지는 설치 방법을 알려줘요. 자가 진단은 API 키 없이 무료예요.</p></div>
+            <div class="shot"><picture><source srcset="assets/1-doctor.webp" type="image/webp" /><img src="assets/1-doctor.png" width="1280" height="800" loading="lazy" alt="환경 점검 화면. 준비된 항목과 해결이 필요한 항목, 기기를 켜는 버튼이 보여요." /></picture></div>
           </div>
           <div class="feature feature--flip">
             <div class="feature__text"><p class="feature__eyebrow">2 · 프로젝트 연결</p><h3>폴더를 끌어다 놓으면 끝이에요</h3><p>앱 소스 폴더를 고르거나 끌어다 놓으면 프레임워크, 빌드 명령, 앱 ID를 자동으로 채워요. android/ 폴더가 없는 Expo 프로젝트는 동의를 받고 prebuild까지 해 줘요.</p></div>
@@ -294,7 +306,7 @@
         </header>
         <ol class="steps">
           <li class="step"><span class="step__num">1</span><h3>다운로드하고 설치</h3><p>dmg를 열고 Product Doctor를 응용 프로그램 폴더로 끌어다 놓아요. Apple 공증을 받아서 바로 열려요.</p></li>
-          <li class="step"><span class="step__num">2</span><h3>환경 점검</h3><p>첫 화면에서 빠진 도구를 확인해요. 안내된 명령을 터미널에 붙여 넣은 뒤 <span class="nw">“다시 확인”</span>을 눌러 주세요.</p></li>
+          <li class="step"><span class="step__num">2</span><h3>환경 점검</h3><p>첫 화면에서 빠진 도구를 확인해요. 항목마다 있는 버튼을 누르고 안내를 따라 하면 돼요.</p></li>
           <li class="step"><span class="step__num">3</span><h3>API 키 넣기</h3><p>설정에서 Anthropic API 키를 한 번 넣으면 키체인에 저장돼요. 다음부터는 묻지 않아요.</p></li>
           <li class="step"><span class="step__num">4</span><h3>폴더 연결 → 빌드 → 실행</h3><p>앱 소스 폴더를 연결하고 빌드한 다음 <span class="nw">“테스트 시작”</span>을 누르면 확정·의심 버그가 하나씩 쌓여요.</p></li>
         </ol>
@@ -332,7 +344,8 @@
           <details><summary><span>내 코드가 외부로 나가나요?</span></summary><p>빌드와 실행은 모두 내 Mac에서 해요. 모델에는 테스트 중인 앱 화면의 스크린샷과 화면 요소 정보가 내 API 키로 전송돼요. <br />프닥터가 따로 운영하는 서버는 없어요.</p></details>
           <details><summary><span>어떤 앱을 테스트할 수 있나요?</span></summary><p>데스크톱 앱에서는 React Native, Expo, Flutter, 네이티브 Android 앱을 소스 폴더에서 바로 빌드해 테스트해요. <br />웹(Chromium)과 iOS(시뮬레이터)는 엔진에 구현돼 있고, 데스크톱 앱 지원은 준비 중이에요.</p></details>
           <details><summary><span>Intel Mac에서도 되나요?</span></summary><p>아니요. 지금은 Apple Silicon(M1 이상) Mac과 macOS 13.5 이상만 지원해요.</p></details>
-          <details><summary><span>Android Studio가 꼭 필요해요?</span></summary><p>Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. <br />무엇이 빠졌는지는 환경 점검 화면이 알려주고, 해결 명령도 복사할 수 있게 보여줘요.</p></details>
+          <details><summary><span>Windows에서도 되나요?</span></summary><p>아니요. 프닥터는 지금 macOS 앱만 있어서 Windows에서는 쓸 수 없어요.</p></details>
+          <details><summary><span>Android Studio가 꼭 필요해요?</span></summary><p>Android SDK와 에뮬레이터가 필요해요. 가장 쉬운 방법은 Android Studio를 설치하는 거예요. <br />무엇이 빠졌는지는 환경 점검 화면이 알려주고, 가상 기기는 버튼 하나로 만들고 켤 수 있어요.</p></details>
           <details><summary><span>업데이트는 어떻게 받나요?</span></summary><p>앱을 켜면 새 버전을 확인하고, 있으면 상단에 알려줘요. <br /><span class="nw">“지금 업데이트”</span>를 누를 때만 받고 설치하며, 테스트가 돌고 있을 때는 설치하지 않아요. <br />업데이트 파일은 서명으로 검증해요.</p></details>
           <details><summary><span>설치할 때 경고가 뜨면요?</span></summary><p>Apple 공증을 받은 앱이라 보통은 바로 열려요. <br />처음 열 때 <span class="nw">“인터넷에서 다운로드한 앱”</span> 확인 창이 뜨면 <span class="nw">“열기”</span>를 누르면 돼요.</p></details>
           <details><summary><span>문제가 생기면 어떻게 하나요?</span></summary><p><a href="mailto:dahee@project-hh.com">dahee@project-hh.com</a>으로 메일을 보내 주세요. <br />설정 → <span class="nw">“로그 폴더 열기”</span>에서 로그 파일을 함께 첨부하면 더 빨리 확인할 수 있어요. <br />로그에는 API 키가 가려진 채로 남아요.</p></details>
@@ -356,6 +369,7 @@
     <div class="wrap footer__inner">
       <div class="footer__id">
         <p class="footer__copy">© 2026 프닥터 · Product Doctor</p>
+        <p class="footer__maker">project-hh 제작 · <time datetime="2026-12-26">2026년 12월 26일</time> 업데이트</p>
         <p class="footer__mail">문의 <a href="mailto:dahee@project-hh.com">dahee@project-hh.com</a></p>
       </div>
       <p class="footer__privacy">이 페이지는 쿠키 없이 방문 수만 세요.</p>
