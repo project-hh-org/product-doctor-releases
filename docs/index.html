@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>프닥터 Product Doctor · 추측 말고 증명하는 AI QA</title>
-  <meta name="description" content="AI 테스터가 실제 사용자처럼 앱을 조작하며 버그를 찾고, 기계가 화면 좌표·크래시 로그·접근성 규칙으로 다시 확인해 확정된 버그와 AI 의심을 나눠 보여주는 macOS 앱이에요." />
+  <title>프닥터 Product Doctor · Android 앱 버그를 증명하는 AI QA 도구</title>
+  <meta name="description" content="프닥터는 AI가 사용자처럼 Android 앱을 조작해 버그를 찾고, 기계가 다시 확인해 확정된 버그와 AI 의심으로 나눠 보여주는 무료 macOS 앱이에요." />
   <link rel="canonical" href="https://product-doctor.project-hh.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ko_KR" />
@@ -39,7 +39,7 @@
   "alternateName": "Product Doctor",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "macOS 13.5 이상 (Apple Silicon)",
-  "description": "AI 테스터가 실제 사용자처럼 앱을 조작하며 버그를 찾고, 기계가 화면 좌표·크래시 로그·접근성 규칙으로 다시 확인해 확정된 버그와 AI 의심을 나눠 보여주는 macOS 앱이에요.",
+  "description": "프닥터는 AI가 사용자처럼 Android 앱을 조작해 버그를 찾고, 기계가 다시 확인해 확정된 버그와 AI 의심으로 나눠 보여주는 무료 macOS 앱이에요.",
   "url": "https://product-doctor.project-hh.com/",
   "downloadUrl": "https://github.com/project-hh-org/product-doctor-releases/releases/latest",
   "image": "https://product-doctor.project-hh.com/assets/og.png",
@@ -222,16 +222,20 @@
           <li class="step"><span class="step__num">3</span><h3>기계가 다시 검사해요</h3><p>짚은 요소를 아래 표의 기계 규칙으로 다시 확인해요.</p></li>
           <li class="step"><span class="step__num">4</span><h3>확정과 의심을 나눠요</h3><p>통과하면 <span class="nw">“확정된 버그”</span>, 확인할 수 없으면 <span class="nw">“AI 의심”</span>. 신뢰할 결과가 섞이지 않아요.</p></li>
         </ol>
-        <div class="table" role="table" aria-label="기계가 확인하는 버그 유형">
-          <div class="table__row table__row--head" role="row">
-            <span role="columnheader">버그 유형</span><span role="columnheader">기계가 확인하는 방법</span><span role="columnheader">상태</span>
-          </div>
-          <div class="table__row" role="row"><span role="cell" class="t-type">레이아웃 · 화면 밖으로 잘림</span><span role="cell">요소 좌표가 화면 경계를 넘는지 기하 계산</span><span role="cell" class="t-state">매 단계 자동 검사</span></div>
-          <div class="table__row" role="row"><span role="cell" class="t-type">레이아웃 · 겹침</span><span role="cell">AI가 짚은 요소끼리 겹친 면적 비율</span><span role="cell" class="t-state">AI 보고 검증</span></div>
-          <div class="table__row" role="row"><span role="cell" class="t-type">크래시 · ANR</span><span role="cell">기기 로그(logcat)의 FATAL·ANR 기록</span><span role="cell" class="t-state">AI 보고 검증</span></div>
-          <div class="table__row" role="row"><span role="cell" class="t-type">접근성</span><span role="cell">탭 영역 크기, 라벨 누락, 글자 대비(WCAG)</span><span role="cell" class="t-state">매 단계 자동 검사</span></div>
-          <div class="table__row" role="row"><span role="cell" class="t-type">번역 누락</span><span role="cell">비라틴 언어 화면에 남은 라틴 문자열</span><span role="cell" class="t-state">매 단계 자동 검사</span></div>
-        </div>
+        <table class="table" role="table" aria-label="기계가 확인하는 버그 유형">
+          <thead role="rowgroup">
+          <tr class="table__row table__row--head" role="row">
+            <th scope="col" role="columnheader">버그 유형</th><th scope="col" role="columnheader">기계가 확인하는 방법</th><th scope="col" role="columnheader">상태</th>
+          </tr>
+          </thead>
+          <tbody role="rowgroup">
+          <tr class="table__row" role="row"><td role="cell" class="t-type">레이아웃 · 화면 밖으로 잘림</td><td role="cell">요소 좌표가 화면 경계를 넘는지 기하 계산</td><td role="cell" class="t-state">매 단계 자동 검사</td></tr>
+          <tr class="table__row" role="row"><td role="cell" class="t-type">레이아웃 · 겹침</td><td role="cell">AI가 짚은 요소끼리 겹친 면적 비율</td><td role="cell" class="t-state">AI 보고 검증</td></tr>
+          <tr class="table__row" role="row"><td role="cell" class="t-type">크래시 · ANR</td><td role="cell">기기 로그(logcat)의 FATAL·ANR 기록</td><td role="cell" class="t-state">AI 보고 검증</td></tr>
+          <tr class="table__row" role="row"><td role="cell" class="t-type">접근성</td><td role="cell">탭 영역 크기, 라벨 누락, 글자 대비(WCAG)</td><td role="cell" class="t-state">매 단계 자동 검사</td></tr>
+          <tr class="table__row" role="row"><td role="cell" class="t-type">번역 누락</td><td role="cell">비라틴 언어 화면에 남은 라틴 문자열</td><td role="cell" class="t-state">매 단계 자동 검사</td></tr>
+          </tbody>
+        </table>
         <p class="caption section__caption">기계가 확인할 수 없는 유형(예: 흐름 오류)은 확정으로 올리지 않고 <span class="nw">“AI 의심”</span>으로 남겨요.</p>
       </div>
     </section>
