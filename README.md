@@ -95,4 +95,4 @@ AI로 앱을 테스트하면 그럴듯하지만 실제로는 없는 "환각 버�
 - [Releases](https://github.com/project-hh-org/product-doctor-releases/releases): 설치 파일(`.dmg`)과 앱 자동 업데이트 파일
 - [`docs/`](docs/): 소개 페이지 (GitHub Pages)
 
-© 2026 프닥터 · Product Doctor
+© 2027 프닥터 · Product Doctor
